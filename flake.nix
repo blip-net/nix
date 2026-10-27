@@ -5,7 +5,7 @@
 
   outputs = { self, nixpkgs }:
     let
-      version = "1.2.6";
+      version = "1.2.7";
 
       mkBlip = pkgs:
         let
@@ -13,12 +13,12 @@
           # calls pinned to the published tarball hashes.
           srcs = {
             x86_64-linux = pkgs.fetchurl {
-              url = "https://static.blip.net/linux/blip-1.2.6-linux-amd64.tar.gz";
-              sha256 = "a88a700e77d58988dc3b1f9ebd38c65782140187a1f17f6a1281b4ab43f5f3df";
+              url = "https://static.blip.net/linux/blip-1.2.7-linux-amd64.tar.gz";
+              sha256 = "649e007a099580e5297b9a64aa5e86396207c1e49747b36f8cd0d5df3254f295";
             };
             aarch64-linux = pkgs.fetchurl {
-              url = "https://static.blip.net/linux/blip-1.2.6-linux-aarch64.tar.gz";
-              sha256 = "0147913600e0b63ab20a39973fc572536a903bbc6f8ee60877a04ea2216eba32";
+              url = "https://static.blip.net/linux/blip-1.2.7-linux-aarch64.tar.gz";
+              sha256 = "5f91e68f19527c56b519469cb05fb1c02c4d97fbfb4071a3c692db4ee94430b6";
             };
           };
 
