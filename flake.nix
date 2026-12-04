@@ -5,7 +5,7 @@
 
   outputs = { self, nixpkgs }:
     let
-      version = "1.2.8";
+      version = "1.2.9";
 
       mkBlip = pkgs:
         let
@@ -13,12 +13,12 @@
           # calls pinned to the published tarball hashes.
           srcs = {
             x86_64-linux = pkgs.fetchurl {
-              url = "https://static.blip.net/linux/blip-1.2.8-linux-amd64.tar.gz";
-              sha256 = "59fd1020f7f193aae4373f45f39bf39e9e3337bf0af6ede91bdb1c8e4c1ac463";
+              url = "https://static.blip.net/linux/blip-1.2.9-linux-amd64.tar.gz";
+              sha256 = "9309b9a8bc25f470eb26f8b3bc62d1e1780521b451d6f50e4b4c7b6923a91b1f";
             };
             aarch64-linux = pkgs.fetchurl {
-              url = "https://static.blip.net/linux/blip-1.2.8-linux-aarch64.tar.gz";
-              sha256 = "7e9fb6607435cebcd9c1f54e1b94a18e9eaed79031cf1b4b79fbfca4793f6ec8";
+              url = "https://static.blip.net/linux/blip-1.2.9-linux-aarch64.tar.gz";
+              sha256 = "b1199ef57658abe1361ac8c27a46040cd028a63f39ffb8478239b5c44e998ca7";
             };
           };
 
@@ -99,6 +99,7 @@
 
             wrapProgram $out/opt/blip/bin/blip \
               --set BLIP_LAUNCHER "$out/bin/blip" \
+              --suffix PATH : ${pkgs.lib.makeBinPath [ pkgs.xdg-utils ]} \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath nativeLibs}
           '';
 
